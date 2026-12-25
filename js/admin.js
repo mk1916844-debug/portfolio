@@ -14,7 +14,7 @@
     remember: 'mk-gh-remember-v1'
   };
   var GH_API = 'https://api.github.com';
-  var ACCENTS = ['#ffb224', '#ff7a45', '#b9c9ff', '#8ed8b6', '#f0b6ff'];
+  var ACCENTS = ['#d6b36a', '#bf8d58', '#e3dac6', '#a9b8a4', '#c9a6b2'];
 
   var $ = function (sel) { return document.querySelector(sel); };
   var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
@@ -119,7 +119,7 @@
     var features = (p.features && typeof p.features === 'object') ? p.features : { ar: [], en: [] };
     return {
       id: String(p.id || ('project-' + Math.random().toString(36).slice(2, 9))),
-      accent: isHex(p.accent) ? String(p.accent).toLowerCase() : '#ffd43b',
+      accent: isHex(p.accent) ? String(p.accent).toLowerCase() : '#d6b36a',
       year: String(p.year || ''),
       title: bilingual(p.title),
       kicker: bilingual(p.kicker),
@@ -243,7 +243,7 @@
     p.title = { ar: f.titleAr.value.trim(), en: f.titleEn.value.trim() };
     p.kicker = { ar: f.kickerAr.value.trim(), en: f.kickerEn.value.trim() };
     p.year = f.year.value.trim();
-    p.accent = isHex(accent) ? accent : '#ffd43b';
+    p.accent = isHex(accent) ? accent : '#d6b36a';
     if (isHex(accent)) f.accentPicker.value = accent;
     p.tagline = { ar: f.taglineAr.value.trim(), en: f.taglineEn.value.trim() };
     p.body = { ar: f.bodyAr.value.trim(), en: f.bodyEn.value.trim() };
