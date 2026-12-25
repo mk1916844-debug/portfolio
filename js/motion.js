@@ -62,7 +62,8 @@
     wrap.className = 'hero__sparks';
     wrap.setAttribute('aria-hidden', 'true');
     var rand = rnd(20261225);
-    for (var i = 0; i < 24; i++) {
+    var sparkCount = window.innerWidth < 760 ? 10 : 18;
+    for (var i = 0; i < sparkCount; i++) {
       var s = document.createElement('span');
       s.className = 'hero__spark';
       var size = (1.3 + rand() * 2.4).toFixed(1);
@@ -200,35 +201,17 @@
     });
   }
 
-  function enhanceShotMosaics() {
-    if (reduce) return;
-    $$('.shot--main').forEach(function (shot) {
-      if (shot.querySelector('.shot-mosaic')) return;
-      var img = shot.querySelector('img');
-      if (!img || !img.getAttribute('src')) return;
-      var src = img.currentSrc || img.src;
-      var factor = Math.min(1, (shot.clientWidth || 620) / 620);
-      var positions = ['0% 0%', '50% 0%', '100% 0%', '0% 100%', '50% 100%', '100% 100%'];
-      var tx = [-120, 0, 120, -120, 0, 120];
-      var ty = [-70, -120, -70, 70, 120, 70];
-      var tr = [-9, 4, 10, 6, -4, -8];
-      var mosaic = document.createElement('div');
-      mosaic.className = 'shot-mosaic';
-      mosaic.setAttribute('aria-hidden', 'true');
-      for (var i = 0; i < 6; i++) {
-        var tile = document.createElement('i');
-        tile.className = 'shot-tile';
-        tile.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")';
-        tile.style.backgroundPosition = positions[i];
-        tile.style.setProperty('--tx', (tx[i] * factor).toFixed(0) + 'px');
-        tile.style.setProperty('--ty', (ty[i] * factor).toFixed(0) + 'px');
-        tile.style.setProperty('--tr', tr[i] + 'deg');
-        tile.style.setProperty('--td', (0.12 + i * 0.055).toFixed(2) + 's');
-        mosaic.appendChild(tile);
-      }
-      shot.appendChild(mosaic);
-      img.style.opacity = '0';
-    });
+  /* Pause looping animations in sections that are far outside the viewport.
+     This keeps weak GPUs/CPUs from animating the hero, ticker, contact glow
+     and footer stars while the visitor reads a totally different section. */
+  function initAnimPause() {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var targets = $$('.hero, .ticker, #work, #services, #about, #contact, .site-footer');
+    if (!targets.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { entry.target.classList.toggle('anim-paused', !entry.isIntersecting); });
+    }, { rootMargin: '160px 0px 160px 0px' });
+    targets.forEach(function (el) { io.observe(el); });
   }
 
   var extraRevealObserver = null;
@@ -417,7 +400,6 @@
     enhanceRevealScatter();
     enhanceSlideScatter();
     enhanceChipScatter();
-    enhanceShotMosaics();
     enhanceExtraReveals();
     enhanceCounters();
     updateToTop();
@@ -427,6 +409,7 @@
   function boot() {
     initMotionSwitch();
     initSparks();
+    initAnimPause();
     refreshMotion();
     initToTop();
     initMagnetic();
