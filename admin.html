@@ -30,15 +30,15 @@
     <section class="admin-intro">
       <p class="overline">PRIVATE STUDIO · غير مُدرجة في الموقع</p>
       <h1>مشاريعك، تحت السيطرة.</h1>
-      <p>ضيف مشروع جديد أو عدّل اللي عندك، عاين النتيجة، وبعدها انشرها على GitHub بضغطة واحدة. الصفحة دي مش متوصّلة من الموقع ومش هتظهر لأي زائر.</p>
+      <p>ضيف مشروع جديد أو احذف أو عدّل اللي عندك، وبعدها انشره على الموقع مباشرة بضغطة واحدة — من غير GitHub. GitHub هنا اختياري بس لو حبيت تستورد منه نسخة أو تحتفظ بنسخة احتياطية.</p>
     </section>
 
-    <!-- GitHub connection -->
-    <details class="connect" id="connectPanel" open>
+    <!-- Optional GitHub import / backup -->
+    <details class="connect" id="connectPanel">
       <summary>
         <span class="connect__head">
-          <span class="connect__title">النشر على GitHub</span>
-          <span class="connect__hint" id="connectSummary">غير متصل — التعديلات محلية فقط</span>
+          <span class="connect__title">استيراد / نسخة احتياطية من GitHub (اختياري)</span>
+          <span class="connect__hint" id="connectSummary">اختياري — النشر مش محتاج GitHub</span>
         </span>
         <span class="connect__chev" aria-hidden="true">⌄</span>
       </summary>
@@ -64,7 +64,7 @@
             </div>
             <label class="afield"><span>GitHub Token</span><input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." dir="ltr"></label>
             <div class="connect__actions">
-              <button type="submit" class="a-btn a-btn--primary" id="connectBtn">اتصال وجلب أحدث نسخة</button>
+              <button type="submit" class="a-btn a-btn--primary" id="connectBtn">استيراد من GitHub</button>
               <button type="button" class="a-btn" id="disconnectBtn" hidden>قطع الاتصال ونسيان الرمز</button>
               <label class="check"><input type="checkbox" id="rememberToken" checked> <span>احفظ الرمز على الجهاز ده</span></label>
             </div>
@@ -88,7 +88,7 @@
           <button type="button" class="a-btn a-btn--wide" id="previewDraftBtn">معاينة المسودة في الموقع ↗</button>
           <button type="button" class="a-btn a-btn--wide" id="exportBtn">تنزيل ملف projects.js</button>
         </div>
-        <p class="side-status" id="connectionInfo">وضع محلي — اربط GitHub علشان تنشر.</p>
+        <p class="side-status" id="connectionInfo">النشر مباشر على الموقع — GitHub اختياري.</p>
       </aside>
 
       <div class="studio__main">
@@ -188,7 +188,7 @@
 
           <div class="editor-actions">
             <button type="button" class="a-btn" id="saveDraftBtn">حفظ كمسودة محلية</button>
-            <button type="button" class="a-btn a-btn--primary" id="publishBtn">نشر على GitHub ↗</button>
+            <button type="button" class="a-btn a-btn--primary" id="publishBtn">نشر على الموقع ↗</button>
             <span class="dirty-pill" id="dirtyPill">محفوظ</span>
           </div>
         </form>
