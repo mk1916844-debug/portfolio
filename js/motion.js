@@ -418,6 +418,11 @@
 
     window.addEventListener('scroll', updateScrollMotion, { passive: true });
     window.addEventListener('resize', updateScrollMotion);
+    window.addEventListener('mk:projects-updated', function () {
+      enhanceRevealScatter();
+      enhanceSlideScatter();
+      updateScrollMotion();
+    });
 
     if ('MutationObserver' in window) {
       new MutationObserver(function () {
