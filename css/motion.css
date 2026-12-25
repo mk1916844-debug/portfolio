@@ -380,3 +380,15 @@ html.reduce-motion .motion-enable { display: inline-flex; }
   html:not(.motion-on) .about__portrait-frame img { transform: translateX(-50%) !important; }
   html:not(.motion-on) .about__portrait-frame::after { display: none !important; }
 }
+
+/* Mobile stacked hero: the title/greet are in normal flow, so drop the
+   desktop centring transforms and use a vertical greet entrance. */
+@media (max-width: 760px) {
+  .hero__title { transform: none; opacity: 1; transition: none; will-change: auto; }
+  html:not(.motion-on) .hero__title { transform: none !important; opacity: 1 !important; }
+  body.is-ready .hero__greet { animation: greetInMobile .95s var(--ease-out) .12s both; }
+}
+@keyframes greetInMobile {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
