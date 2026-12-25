@@ -8,7 +8,7 @@ window.MK_DATA = {
   "projects": [
     {
       "id": "windows-sales-system",
-      "accent": "#ffb224",
+      "accent": "#d6b36a",
       "title": { "ar": "نظام مبيعات ويندوز", "en": "Windows Sales System" },
       "kicker": { "ar": "نظام نقطة بيع · تطبيق ويندوز", "en": "POS SYSTEM · WINDOWS APP" },
       "year": "2026",
@@ -41,7 +41,7 @@ window.MK_DATA = {
     },
     {
       "id": "esketocafe",
-      "accent": "#ff7a45",
+      "accent": "#bf8d58",
       "title": { "ar": "إسكيتو كافيه POS", "en": "Esketo Café POS" },
       "kicker": { "ar": "كاشير كافيهات · تطبيق ويب", "en": "CAFÉ POS · PWA" },
       "year": "2026",
@@ -74,7 +74,7 @@ window.MK_DATA = {
     },
     {
       "id": "newshoes",
-      "accent": "#b9c9ff",
+      "accent": "#e3dac6",
       "title": { "ar": "نيو شوز", "en": "New Shoes" },
       "kicker": { "ar": "متجر إلكتروني · متجر أحذية", "en": "E-COMMERCE · SHOE STORE" },
       "year": "2026",
