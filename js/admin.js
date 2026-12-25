@@ -1,7 +1,7 @@
 /* ==================================================================
    MK Portfolio — private studio logic
-   - Local drafts (localStorage) + in-browser preview
-   - GitHub Contents API publishing with a fine-grained token
+   - Direct publishing to the site (Vercel Blob API) — no GitHub needed
+   - Optional GitHub import / backup with a fine-grained token
    - No build step, no dependencies.
 ================================================================== */
 (function () {
@@ -15,6 +15,13 @@
   };
   var GH_API = 'https://api.github.com';
   var ACCENTS = ['#d6b36a', '#bf8d58', '#e3dac6', '#a9b8a4', '#c9a6b2'];
+  var API_BASE = '';
+  try {
+    if (window.location.hostname === 'mk1916844-debug.github.io') {
+      API_BASE = 'https://portfolio-seven-psi-fr7olqog51.vercel.app';
+    }
+  } catch (e) { /* ignore */ }
+  var siteAvailable = false;
 
   var $ = function (sel) { return document.querySelector(sel); };
   var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
@@ -106,6 +113,51 @@
     ui.connectError.hidden = !message;
   }
 
+  /* ---------- site API (Vercel Blob — the default publishing target) ---------- */
+  function getOwnerCode() {
+    var code = '';
+    try { code = window.sessionStorage.getItem('mk-owner-code') || ''; } catch (e) { /* ignore */ }
+    code = code.trim();
+    if (!code) {
+      var answer = window.prompt('اكتب رمز المالك للنشر على الموقع:');
+      if (answer == null) return '';
+      code = answer.trim();
+      if (code) { try { window.sessionStorage.setItem('mk-owner-code', code); } catch (e) { /* ignore */ } }
+    }
+    return code;
+  }
+
+  function apiRequest(path, options) {
+    options = options || {};
+    options.headers = Object.assign({ 'Accept': 'application/json' }, options.headers || {});
+    return window.fetch(API_BASE + path, options).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+        if (!res.ok) {
+          var err = new Error((data && data.error) || ('الموقع رجّع خطأ ' + res.status));
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function loadSiteState() {
+    return apiRequest('/api/projects', { cache: 'no-store' }).then(function (data) {
+      siteAvailable = true;
+      if (!data || !Array.isArray(data.projects) || !data.projects.length) { updateConnectionUI(); return false; }
+      if (dirty) return false;
+      state = { projects: data.projects.map(normalizeProject), updatedAt: String(data.updatedAt || '') };
+      selected = 0;
+      renderSidebar();
+      renderEditor();
+      updateConnectionUI();
+      return true;
+    }).catch(function () { siteAvailable = false; updateConnectionUI(); return false; });
+  }
+
   function bilingual(value) {
     if (value && typeof value === 'object') {
       return { ar: String(value.ar != null ? value.ar : (value.en || '')), en: String(value.en != null ? value.en : (value.ar || '')) };
@@ -172,7 +224,7 @@
       if (!silent) toast('تم حفظ المسودة على الجهاز ✓');
       return true;
     } catch (e) {
-      toast('تعذّر الحفظ المحلي (المساحة ممتلئة). قلّل حجم الصور أو انشر على GitHub.', true);
+      toast('تعذّر الحفظ المحلي (المساحة ممتلئة). قلّل حجم الصور أو انشر على الموقع.', true);
       return false;
     }
   }
@@ -382,16 +434,16 @@
 
   function updateConnectionUI() {
     var connected = Boolean(remote);
-    ui.modePill.textContent = connected ? 'متصل — GitHub' : 'وضع محلي';
-    ui.modePill.classList.toggle('is-connected', connected);
+    ui.modePill.textContent = connected ? 'متصل — GitHub' : (siteAvailable ? 'متصل بالموقع' : 'وضع محلي');
+    ui.modePill.classList.toggle('is-connected', connected || siteAvailable);
     ui.disconnectBtn.hidden = !connected;
     if (connected) {
-      ui.connectSummary.textContent = 'متصل بـ ' + remote.owner + '/' + remote.repo + ' · ' + remote.branch;
-      ui.connectionInfo.innerHTML = 'متصل بـ <strong>' + esc(remote.owner + '/' + remote.repo) + '</strong> · الفرع ' + esc(remote.branch) + '. أي «نشر على GitHub» هيرفع التعديلات فورًا.';
+      ui.connectSummary.textContent = 'متصل بـ ' + remote.owner + '/' + remote.repo + ' · ' + remote.branch + ' (استيراد / نسخة احتياطية)';
+      ui.connectionInfo.innerHTML = 'متصل بـ GitHub للاستيراد. زر «نشر على الموقع» هيرفع التعديلات على الموقع مباشرة.';
       ui.connectionInfo.classList.add('is-connected');
     } else {
-      ui.connectSummary.textContent = 'غير متصل — التعديلات محلية فقط';
-      ui.connectionInfo.textContent = 'وضع محلي — اربط GitHub علشان تنشر. تقدر تنزّل ملف المشاريع وترفعه بنفسك بدل الربط.';
+      ui.connectSummary.textContent = siteAvailable ? 'متصل بالموقع — GitHub اختياري' : 'وضع محلي — GitHub اختياري';
+      ui.connectionInfo.textContent = 'النشر بيتم من زر «نشر على الموقع» — مش محتاج GitHub. GitHub اختياري للاستيراد أو النسخة الاحتياطية.';
       ui.connectionInfo.classList.remove('is-connected');
     }
     setDirty(dirty);
@@ -522,7 +574,7 @@
       renderEditor();
       updateConnectionUI();
       ui.connectPanel.open = false;
-      toast('تم الاتصال وجلب أحدث نسخة من المشاريع ✓');
+      toast('تم استيراد المشاريع من GitHub ✓ — للنشر استخدم «نشر على الموقع».');
       return true;
     }).catch(function (err) {
       remote = prevRemote;
@@ -533,7 +585,7 @@
     }).finally(function () {
       ui.connectBtn.disabled = false;
       ui.connectBtn.classList.remove('is-busy');
-      ui.connectBtn.textContent = 'اتصال وجلب أحدث نسخة';
+      ui.connectBtn.textContent = 'استيراد من GitHub';
     });
   }
 
@@ -583,6 +635,79 @@
       if (p.links.live && !/^https?:\/\//i.test(p.links.live)) return 'رابط التجربة المباشرة في المشروع رقم ' + (i + 1) + ' لازم يبدأ بـ https://';
     }
     return '';
+  }
+
+  /* ---------- publish to the site (Vercel Blob API, no GitHub needed) ---------- */
+  function uploadDataUrlToSite(project, field, dataUrl, code) {
+    var mime = dataUrlMime(dataUrl);
+    var ext = mime === 'image/png' ? 'png' : (mime === 'image/jpeg' ? 'jpg' : 'webp');
+    var name = slugify(project.id + '-' + field) + '-' + Date.now().toString(36) + '.' + ext;
+    return apiRequest('/api/upload', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: code, filename: name, dataUrl: dataUrl })
+    }).then(function (data) {
+      if (!data || !data.url) throw new Error('الموقع مارجّعش رابط الصورة.');
+      return data.url;
+    });
+  }
+
+  function publishToSite() {
+    syncFormToProject();
+    var problem = validateProjects();
+    if (problem) { toast(problem, true); return; }
+    var code = getOwnerCode();
+    if (!code) { toast('النشر على الموقع محتاج رمز المالك.', true); return; }
+
+    ui.publishBtn.disabled = true;
+    ui.publishBtn.classList.add('is-busy');
+    ui.publishBtn.textContent = 'جارٍ النشر...';
+
+    var uploaded = 0;
+    var work = Promise.resolve();
+    state.projects.forEach(function (project) {
+      ['cover', 'second'].forEach(function (field) {
+        work = work.then(function () {
+          if (isDataUrl(project[field])) {
+            return uploadDataUrlToSite(project, field, project[field], code).then(function (url) {
+              project[field] = url;
+              uploaded += 1;
+              if (selected >= 0 && state.projects[selected] === project) renderImagePreview(field, url);
+              renderSidebar();
+            });
+          }
+        });
+      });
+    });
+
+    work.then(function () {
+      return apiRequest('/api/projects', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: code, projects: state.projects })
+      });
+    }).then(function (result) {
+      siteAvailable = true;
+      state.updatedAt = (result && result.updatedAt) || new Date().toISOString();
+      try { window.localStorage.removeItem(KEYS.draft); } catch (e) { /* ignore */ }
+      setDirty(false);
+      renderSidebar();
+      ui.modePill.textContent = 'متصل بالموقع';
+      ui.modePill.classList.add('is-connected');
+      ui.connectionInfo.textContent = 'تم النشر ✓ — التعديلات ظاهرة دلوقتي لكل الزوار.';
+      ui.connectionInfo.classList.add('is-connected');
+      ui.connectPanel.open = false;
+      toast('تم النشر على الموقع ✓' + (uploaded ? ' (' + uploaded + ' صورة جديدة)' : ''));
+    }).catch(function (err) {
+      if (err && err.status === 401) {
+        try { window.sessionStorage.removeItem('mk-owner-code'); } catch (e) { /* ignore */ }
+      }
+      toast((err && err.message) ? err.message : 'فشل النشر على الموقع.', true);
+    }).finally(function () {
+      ui.publishBtn.disabled = false;
+      ui.publishBtn.classList.remove('is-busy');
+      ui.publishBtn.textContent = 'نشر على الموقع ↗';
+    });
   }
 
   function publishToGitHub() {
@@ -708,7 +833,7 @@
     renderSidebar();
     renderEditor();
     setDirty(true);
-    toast('تم حذف المشروع من المسودة — احفظ أو انشر علشان يتثبّت.');
+    toast('تم حذف المشروع من المسودة — اضغط «نشر على الموقع» علشان الحذف يتثبّت.');
   }
 
   function moveProject(direction) {
@@ -772,7 +897,7 @@
     ui.moveUpBtn.addEventListener('click', function () { moveProject(-1); });
     ui.moveDownBtn.addEventListener('click', function () { moveProject(1); });
     ui.saveDraftBtn.addEventListener('click', function () { saveDraft(false); });
-    ui.publishBtn.addEventListener('click', publishToGitHub);
+    ui.publishBtn.addEventListener('click', publishToSite);
     ui.previewDraftBtn.addEventListener('click', previewDraft);
     ui.exportBtn.addEventListener('click', downloadProjectsFile);
 
@@ -856,19 +981,15 @@
 
     if (draft) {
       var when = draft.updatedAt ? new Date(draft.updatedAt).toLocaleString('ar-EG') : '';
-      ui.connectSummary.textContent = 'عندك مسودة محلية' + (when ? ' (آخر حفظ: ' + when + ')' : '') + ' — اربط GitHub للنشر';
+      ui.connectSummary.textContent = 'عندك مسودة محلية' + (when ? ' (آخر حفظ: ' + when + ')' : '') + ' — اضغط «نشر على الموقع»';
     }
-    if (!draft && token && cfg && cfg.owner && cfg.repo) {
-      /* silent auto-connect when a saved token exists and no local draft is pending */
-      connectWithConfig({
-        owner: ui.owner.value.trim(), repo: ui.repo.value.trim(),
-        branch: ui.branch.value.trim() || 'main', path: ui.path.value.trim() || 'data/projects.js',
-        token: token, remember: ui.remember.checked
-      }, { silent: true });
-    }
-    if (draft || !token) ui.connectPanel.open = true;
-
     bindEvents();
+    ui.connectPanel.open = false;
+    if (!draft) {
+      loadSiteState().then(function (ok) {
+        if (ok) toast('تم تحميل أحدث نسخة من الموقع ✓');
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
