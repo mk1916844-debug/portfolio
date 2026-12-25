@@ -664,6 +664,36 @@
   }
 
   /* ------------------------------------------------------------------
+     Site-managed projects (Vercel Blob API, GitHub stays optional)
+  ------------------------------------------------------------------ */
+  var API_BASE = '';
+  try {
+    if (window.location.hostname === 'mk1916844-debug.github.io') {
+      API_BASE = 'https://portfolio-seven-psi-fr7olqog51.vercel.app';
+    }
+  } catch (e) { /* ignore */ }
+
+  function hydrateProjectsFromSite() {
+    if (draftPreview || !window.fetch) return;
+    window.fetch(API_BASE + '/api/projects', { cache: 'no-store', headers: { 'Accept': 'application/json' } })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.projects) || !data.projects.length) return;
+        var next = JSON.stringify(data.projects);
+        if (next === JSON.stringify(PROJECTS)) return;
+        PROJECTS = data.projects;
+        DATA = { projects: PROJECTS, updatedAt: data.updatedAt || '' };
+        renderProjects();
+        updateScrollUi();
+        try { window.dispatchEvent(new CustomEvent('mk:projects-updated')); } catch (err) { /* ignore */ }
+      })
+      .catch(function () { /* static data/projects.js stays as the fallback */ });
+  }
+
+  /* ------------------------------------------------------------------
      Boot
   ------------------------------------------------------------------ */
   function init() {
@@ -706,6 +736,7 @@
       });
     }
 
+    hydrateProjectsFromSite();
     startPreloader();
   }
 
