@@ -580,10 +580,10 @@ html[lang="ar"] .footer__top { font-family: var(--font-body); letter-spacing: 0;
   .hero__stamp { display: none; }
   .hero__panel-index { top: 12px; inset-inline-start: 12px; font-size: .5rem; }
   .hero__grid { background-size: 72px 72px; }
-  .work__title { font-size: clamp(2.7rem, 12.5vw, 6rem); }
+  .work__title { font-size: clamp(2.5rem, 11.8vw, 5.4rem); }
   .work__bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
   .work__lead { font-size: .94rem; }
-  .section-title { font-size: clamp(2.5rem, 11.5vw, 5rem); }
+  .section-title { font-size: clamp(2.3rem, 10.6vw, 4.8rem); }
   .section-lead { font-size: .95rem; }
   .service { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
   .service__num { padding-top: 0; }
@@ -592,7 +592,7 @@ html[lang="ar"] .footer__top { font-family: var(--font-body); letter-spacing: 0;
   .services__foot { align-items: flex-start; flex-direction: column; }
   .about__grid { grid-template-columns: 1fr; gap: 34px; }
   .about__portrait { max-width: 420px; margin-inline: auto; width: 100%; }
-  .about__portrait-frame { aspect-ratio: 4 / 4.6; }
+  .about__portrait-frame { aspect-ratio: 4 / 4.25; }
   .about__portrait-frame img { height: 96%; }
   .about__stats { grid-template-columns: 1fr; }
   .about__stat { padding: 14px 0; border-inline-start: 0; border-top: 1px solid var(--line); display: flex; align-items: baseline; gap: 16px; }
@@ -605,6 +605,8 @@ html[lang="ar"] .footer__top { font-family: var(--font-body); letter-spacing: 0;
   .contact__glyph { display: none; }
   .footer__inner { align-items: flex-start; }
   .footer__meta { order: 3; }
+  .footer__tagline { font-size: .76rem; line-height: 1.65; }
+  .footer__meta { font-size: .72rem; }
 }
 
 @media (max-width: 520px) {
@@ -614,16 +616,22 @@ html[lang="ar"] .footer__top { font-family: var(--font-body); letter-spacing: 0;
   .hero__photo { height: min(52svh, 460px); }
   .hero__backpanel { top: 34vh; }
   .work__intro { padding-top: 72px; }
-  .work__title { font-size: clamp(2.5rem, 13vw, 4rem); }
+  .work__title { font-size: clamp(2.3rem, 11.4vw, 3.8rem); }
   .slide { padding: 78px 0 40px; }
   .slide__title { font-size: clamp(2.2rem, 10.5vw, 3.5rem); }
   .shot--back { display: none; }
   .slide__links .btn { flex: 1 1 auto; }
   .contact__actions .btn { flex: 1 1 100%; }
-  .contact__title { font-size: clamp(2.7rem, 13vw, 4.8rem); }
+  .contact__title { font-size: clamp(2.4rem, 11.2vw, 4.3rem); }
   .about__portrait-cap { font-size: .5rem; letter-spacing: .08em; }
   .footer__top { display: none; }
   .preloader__top .preloader__note, .preloader__bottom .preloader__note { display: none; }
+}
+
+/* Short phones: keep the portrait clear of the big headline. */
+@media (max-width: 760px) and (max-height: 760px) {
+  .hero__photo { height: min(38svh, 360px); }
+  .hero__backpanel { top: 32vh; }
 }
 
 /* ---------- Reduced motion ---------- */
