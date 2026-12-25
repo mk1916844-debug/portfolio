@@ -83,6 +83,146 @@
     $$('.work__title, .section-title, .contact__title').forEach(splitWordsHeading);
   }
 
+  /* ---------------- 2b. "Gather" scatter origins (all set in JS) ---------------- */
+  function enhanceHeroAssembly() {
+    var words = $$('#heroTitle .hero__word');
+    if (!words.length) return;
+    var amp = Math.min(Math.max(window.innerWidth * 0.2, 140), 340);
+    words.forEach(function (word, i) {
+      var inner = word.querySelector('span');
+      if (!inner) return;
+      var r = word.getBoundingClientRect();
+      var dir = (r.left + r.width / 2 < window.innerWidth / 2) ? -1 : 1;
+      var rand = rnd(131 + i + (root.lang === 'ar' ? 0 : 70));
+      inner.style.setProperty('--ax', (dir * amp * (0.72 + rand() * 0.4)).toFixed(0) + 'px');
+      inner.style.setProperty('--ay', (34 + rand() * 72).toFixed(0) + 'px');
+      inner.style.setProperty('--ar', (dir * (9 + rand() * 16)).toFixed(1) + 'deg');
+    });
+  }
+
+  function enhanceWordScatter() {
+    $$('.split-words .sw > span').forEach(function (span, i) {
+      if (span.dataset.scatter) return;
+      span.dataset.scatter = '1';
+      var rand = rnd(257 + i + (root.lang === 'ar' ? 0 : 300));
+      var amp = Math.min(Math.max(window.innerWidth * 0.12, 56), 160);
+      var ang = rand() * Math.PI * 2;
+      var dist = amp * (0.45 + rand() * 0.75);
+      span.style.setProperty('--gx', (Math.cos(ang) * dist).toFixed(0) + 'px');
+      span.style.setProperty('--gy', (Math.sin(ang) * dist * 0.8 + 26).toFixed(0) + 'px');
+      span.style.setProperty('--gr', ((rand() - .5) * 34).toFixed(1) + 'deg');
+      span.style.setProperty('--gs', (0.62 + rand() * 0.28).toFixed(2));
+    });
+  }
+
+  function enhanceRevealScatter() {
+    $$('[data-reveal]').forEach(function (el, i) {
+      if (el.dataset.scatterAssigned) return;
+      el.dataset.scatterAssigned = '1';
+      if (el.classList.contains('split-words')) return;
+      var rand = rnd(431 + i * 13 + (root.lang === 'ar' ? 0 : 600));
+      var amp = Math.min(Math.max(window.innerWidth * 0.038, 24), 68);
+      el.style.setProperty('--rx', ((rand() - .5) * amp * 2).toFixed(0) + 'px');
+      el.style.setProperty('--ry', (24 + rand() * 42).toFixed(0) + 'px');
+      el.style.setProperty('--rr', ((rand() - .5) * 2.6).toFixed(2) + 'deg');
+      el.style.setProperty('--rs', (0.955 + rand() * 0.035).toFixed(3));
+    });
+  }
+
+  function enhanceSlideScatter() {
+    $$('.slide').forEach(function (slide, si) {
+      var listAmp = Math.min(Math.max(window.innerWidth * 0.055, 28), 96);
+      $$('.slide__list li', slide).forEach(function (li, i) {
+        if (li.dataset.scatter) return;
+        li.dataset.scatter = '1';
+        var rand = rnd(701 + si * 53 + i * 11 + (root.lang === 'ar' ? 0 : 700));
+        li.style.setProperty('--gx', ((rand() - .5) * listAmp * 2).toFixed(0) + 'px');
+        li.style.setProperty('--gy', ((rand() - .5) * 42).toFixed(0) + 'px');
+        li.style.setProperty('--gr', ((rand() - .5) * 20).toFixed(1) + 'deg');
+        li.style.setProperty('--gs', (0.78 + rand() * 0.18).toFixed(2));
+      });
+      $$('.slide__stack .chip', slide).forEach(function (chip, i) {
+        if (chip.dataset.scatter) return;
+        chip.dataset.scatter = '1';
+        var rand = rnd(811 + si * 47 + i * 9 + (root.lang === 'ar' ? 0 : 500));
+        chip.style.setProperty('--gx', ((rand() - .5) * listAmp * 1.7).toFixed(0) + 'px');
+        chip.style.setProperty('--gy', ((rand() - .5) * 30).toFixed(0) + 'px');
+        chip.style.setProperty('--gr', ((rand() - .5) * 18).toFixed(1) + 'deg');
+        chip.style.setProperty('--gs', (0.72 + rand() * 0.22).toFixed(2));
+      });
+    });
+  }
+
+  function enhanceChipScatter() {
+    $$('.service__includes li, .about__stack li').forEach(function (el, i) {
+      if (el.dataset.scatter) return;
+      el.dataset.scatter = '1';
+      var rand = rnd(911 + i * 7 + (root.lang === 'ar' ? 0 : 800));
+      var amp = 18 + rand() * 22;
+      var ang = rand() * Math.PI * 2;
+      el.style.setProperty('--cgx', (Math.cos(ang) * amp).toFixed(0) + 'px');
+      el.style.setProperty('--cgy', (Math.sin(ang) * amp).toFixed(0) + 'px');
+      el.style.setProperty('--cgr', ((rand() - .5) * 26).toFixed(1) + 'deg');
+      el.style.setProperty('--ci', String(i % 6));
+    });
+  }
+
+  function enhanceShotMosaics() {
+    if (reduce) return;
+    $$('.shot--main').forEach(function (shot) {
+      if (shot.querySelector('.shot-mosaic')) return;
+      var img = shot.querySelector('img');
+      if (!img || !img.getAttribute('src')) return;
+      var src = img.currentSrc || img.src;
+      var factor = Math.min(1, (shot.clientWidth || 620) / 620);
+      var positions = ['0% 0%', '50% 0%', '100% 0%', '0% 100%', '50% 100%', '100% 100%'];
+      var tx = [-120, 0, 120, -120, 0, 120];
+      var ty = [-70, -120, -70, 70, 120, 70];
+      var tr = [-9, 4, 10, 6, -4, -8];
+      var mosaic = document.createElement('div');
+      mosaic.className = 'shot-mosaic';
+      mosaic.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 6; i++) {
+        var tile = document.createElement('i');
+        tile.className = 'shot-tile';
+        tile.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")';
+        tile.style.backgroundPosition = positions[i];
+        tile.style.setProperty('--tx', (tx[i] * factor).toFixed(0) + 'px');
+        tile.style.setProperty('--ty', (ty[i] * factor).toFixed(0) + 'px');
+        tile.style.setProperty('--tr', tr[i] + 'deg');
+        tile.style.setProperty('--td', (0.12 + i * 0.055).toFixed(2) + 's');
+        mosaic.appendChild(tile);
+      }
+      shot.appendChild(mosaic);
+      img.style.opacity = '0';
+    });
+  }
+
+  var extraRevealObserver = null;
+  function enhanceExtraReveals() {
+    var els = $$('.contact__block, .footer__brand, .footer__meta, .footer__top');
+    if (!els.length) return;
+    els.forEach(function (el, i) {
+      if (el.dataset.mkReveal) return;
+      el.dataset.mkReveal = '1';
+      el.classList.add('mk-reveal');
+      el.style.setProperty('--ri', String(i % 4));
+      var rand = rnd(1201 + i * 3);
+      el.style.setProperty('--rx', ((rand() - .5) * 42).toFixed(0) + 'px');
+      el.style.setProperty('--ry', (18 + rand() * 24).toFixed(0) + 'px');
+      el.style.setProperty('--rr', ((rand() - .5) * 2.4).toFixed(1) + 'deg');
+    });
+    if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('mk-in'); }); return; }
+    if (!extraRevealObserver) {
+      extraRevealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('mk-in'); extraRevealObserver.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+    }
+    els.forEach(function (el) { if (!el.classList.contains('mk-in')) extraRevealObserver.observe(el); });
+  }
+
   /* ---------------- 3. Count-up stats ---------------- */
   function enhanceCounters() {
     if (counterObserver) { counterObserver.disconnect(); counterObserver = null; }
@@ -224,6 +364,12 @@
           var offset = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
           frame.style.setProperty('--apy', (offset * 16).toFixed(1) + 'px');
         }
+        $$('.work__title, .section-title, .contact__title').forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.bottom < -320 || r.top > window.innerHeight + 320) return;
+          var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+          el.style.setProperty('--par', (p * -28).toFixed(1) + 'px');
+        });
       }
       updateToTop();
     });
@@ -233,6 +379,13 @@
   var refreshQueued = false;
   function refreshMotion() {
     enhanceHeadings();
+    enhanceHeroAssembly();
+    enhanceWordScatter();
+    enhanceRevealScatter();
+    enhanceSlideScatter();
+    enhanceChipScatter();
+    enhanceShotMosaics();
+    enhanceExtraReveals();
     enhanceCounters();
     updateToTop();
     updateScrollMotion();
@@ -240,8 +393,7 @@
 
   function boot() {
     initSparks();
-    enhanceHeadings();
-    enhanceCounters();
+    refreshMotion();
     initToTop();
     initMagnetic();
     initCursorRing();
@@ -254,10 +406,8 @@
       new MutationObserver(function () {
         if (refreshQueued) return;
         refreshQueued = true;
-        window.requestAnimationFrame(function () {
-          refreshQueued = false;
-          refreshMotion();
-        });
+        refreshQueued = false;
+        refreshMotion();
       }).observe(root, { attributes: true, attributeFilter: ['lang', 'dir'] });
     }
 
