@@ -60,7 +60,8 @@
     showToast._timer = window.setTimeout(function () { el.classList.remove('is-visible'); }, 2400);
   }
 
-  function goAdmin() {
+  function goAdmin(code) {
+    try { window.sessionStorage.setItem('mk-owner-code', String(code == null ? '' : code).trim()); } catch (e) { /* ignore */ }
     window.location.href = 'admin.html';
   }
 
@@ -70,7 +71,7 @@
       : 'Enter the owner code to open the studio:');
     if (value == null) return;
     verifyCode(value).then(function (ok) {
-      if (ok) goAdmin();
+      if (ok) goAdmin(value);
       else window.alert(ROOT.lang === 'ar' ? 'الرمز غير صحيح.' : 'Incorrect code.');
     });
   }
@@ -97,7 +98,7 @@
     }
     verifyCode(value).then(function (ok) {
       stripOwnerParam();
-      if (ok) goAdmin();
+      if (ok) goAdmin(value);
       else showToast(ROOT.lang === 'ar' ? 'رمز المالك غير صحيح' : 'Incorrect owner code');
     });
   }
