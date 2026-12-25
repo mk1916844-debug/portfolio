@@ -25,8 +25,8 @@
     }
   } catch (e) { /* ignore malformed draft */ }
   var SUPPORTED = ['ar', 'en'];
-  /* The inline head script sets .motion-on when the owner explicitly turns the
-     motion override on (even if the OS asks for reduced motion). */
+  /* The inline head script sets .motion-on by default (even if the OS asks
+     for reduced motion); ?motion=0 opts out for this browser. */
   var reduceMotion = root.classList.contains('reduce-motion') ||
     (!root.classList.contains('motion-on') && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var currentLang = 'ar';
@@ -145,7 +145,12 @@
     var gutter = topLine ? parseFloat(window.getComputedStyle(topLine).paddingLeft) || 24 : 24;
     var available = Math.min(window.innerWidth - gutter * 2, 1500);
     var twoLines = window.matchMedia('(max-width: 760px)').matches;
-    var cap = twoLines ? (currentLang === 'ar' ? 196 : 132) : (currentLang === 'ar' ? 290 : 310);
+    /* On phones the two-line Arabic name used to fill edge-to-edge and sit
+       over the portrait's face on shorter screens. Cap it by viewport width
+       so it keeps breathing room above the portrait. */
+    var cap = twoLines
+      ? Math.min(currentLang === 'ar' ? 196 : 132, window.innerWidth * 0.28)
+      : (currentLang === 'ar' ? 290 : 310);
     var target = Math.min((available / natural) * 100, cap);
     title.style.fontSize = target.toFixed(2) + 'px';
   }
