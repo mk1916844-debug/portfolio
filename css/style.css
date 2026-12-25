@@ -632,6 +632,50 @@ html[lang="ar"] .footer__top { font-family: var(--font-body); letter-spacing: 0;
   .hero__backpanel { top: 32vh; }
 }
 
+/* ==================================================================
+   MOBILE HERO — stacked editorial poster (clean, no overlap)
+   The name sits above the portrait; the photo gets its own framed
+   back panel; the scroll cue lives in the dark strip below.
+   ================================================================== */
+@media (max-width: 760px) {
+  .hero__stage {
+    display: flex; flex-direction: column; align-items: center;
+    height: auto; min-height: 100svh; padding: 86px var(--gutter) 24px; overflow: hidden;
+  }
+  .hero__topline {
+    position: static; top: auto; inset-inline: auto; width: 100%; padding-inline: 0;
+    flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px;
+  }
+  .hero__eyebrow { gap: 7px; font-size: .62rem; }
+  html[lang="ar"] .hero__eyebrow { font-size: .78rem; }
+  .hero__avail { gap: 6px; font-size: .56rem; }
+  html[lang="ar"] .hero__avail { font-size: .68rem; }
+  .hero__greet {
+    position: static; left: auto; top: auto; transform: none; width: auto; white-space: normal;
+    margin-top: 18px; font-size: clamp(1.2rem, 5.2vw, 2rem);
+  }
+  .hero__title {
+    position: static; left: auto; top: auto; transform: none !important; opacity: 1 !important;
+    width: 100%; max-width: 100%; margin-top: 8px; white-space: normal;
+    flex-direction: column; align-items: center; gap: 0;
+    font-size: clamp(3.8rem, 22vw, 6.8rem) !important;
+    transition: none !important;
+  }
+  html[lang="en"] .hero__title { font-size: clamp(3.2rem, 18vw, 5.4rem) !important; }
+  .hero__photo { top: auto; bottom: 50px; height: min(50svh, 440px); }
+  .hero__backpanel { top: auto; bottom: 48px; height: min(52svh, 460px); width: min(76vw, 360px); }
+  .hero__caption { bottom: 16px; inset-inline-start: var(--gutter); }
+  .hero__caption-text { display: none; }
+}
+
+@media (max-width: 760px) and (max-height: 760px) {
+  .hero__greet { margin-top: 14px; }
+  .hero__title { font-size: clamp(3.4rem, 20vw, 5.6rem) !important; }
+  html[lang="en"] .hero__title { font-size: clamp(3rem, 17vw, 4.8rem) !important; }
+  .hero__photo { height: min(44svh, 340px); }
+  .hero__backpanel { height: min(46svh, 360px); }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-on) { scroll-behavior: auto; }
