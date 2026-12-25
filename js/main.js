@@ -25,7 +25,10 @@
     }
   } catch (e) { /* ignore malformed draft */ }
   var SUPPORTED = ['ar', 'en'];
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* The inline head script sets .motion-on when the owner explicitly turns the
+     motion override on (even if the OS asks for reduced motion). */
+  var reduceMotion = root.classList.contains('reduce-motion') ||
+    (!root.classList.contains('motion-on') && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var currentLang = 'ar';
 
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
@@ -128,6 +131,10 @@
     if (!title) return;
     var words = $$('.hero__word', title);
     if (!words.length) return;
+    /* When motion is reduced (and not overridden), the preloader is skipped
+       before the webfont is guaranteed to be ready — the JS fit would measure
+       a fallback font. Let the CSS clamp sizes handle that mode instead. */
+    if (reduceMotion) { title.style.fontSize = ''; return; }
 
     var previous = title.style.fontSize;
     title.style.fontSize = '100px';
