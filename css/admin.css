@@ -9,16 +9,16 @@
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/JetBrainsMono-400-latin.woff2') format('woff2'); }
 
 :root {
-  --bg: #08080a;
-  --panel: #101013;
-  --panel-2: #15151a;
-  --ink: #ebebf0;
-  --ink-2: #bdc0cb;
-  --muted: #8b8e99;
-  --dim: #666975;
-  --line: rgba(255, 255, 255, .13);
-  --line-soft: rgba(255, 255, 255, .075);
-  --accent: #ffd43b;
+  --bg: #070707;
+  --panel: #0e0d0c;
+  --panel-2: #14120f;
+  --ink: #efe9dc;
+  --ink-2: #bdb29d;
+  --muted: #948a77;
+  --dim: #6e6657;
+  --line: rgba(236, 226, 203, .15);
+  --line-soft: rgba(236, 226, 203, .075);
+  --accent: #d6b36a;
   --accent-ink: #0b0b0c;
   --danger: #ff8378;
   --success: #7fe0a0;
@@ -66,7 +66,7 @@ code { font-family: var(--font-mono); font-size: .78em; direction: ltr; display:
 .a-btn:hover { border-color: rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .05); }
 .a-btn:disabled { opacity: .45; cursor: not-allowed; }
 .a-btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.a-btn--primary:hover { background: #ffe36a; border-color: #ffe36a; }
+.a-btn--primary:hover { background: #e7cb8c; border-color: #e7cb8c; }
 .a-btn--ghost { border-color: var(--line-soft); color: var(--ink-2); }
 .a-btn--danger { border-color: rgba(255, 131, 120, .28); color: var(--danger); }
 .a-btn--danger:hover { border-color: var(--danger); background: rgba(255, 131, 120, .08); }
@@ -116,7 +116,7 @@ code { font-family: var(--font-mono); font-size: .78em; direction: ltr; display:
   transition: border-color .25s, box-shadow .25s;
 }
 .afield input::placeholder, .afield textarea::placeholder { color: var(--dim); }
-.afield input:focus, .afield textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 212, 59, .1); }
+.afield input:focus, .afield textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(214, 179, 106, .1); }
 .afield textarea { resize: vertical; min-height: 90px; line-height: 1.75; }
 .afield input[type="color"] { width: 44px; height: 40px; padding: 3px; cursor: pointer; flex: none; }
 .color-field { display: flex; align-items: center; gap: 8px; }
@@ -129,11 +129,11 @@ code { font-family: var(--font-mono); font-size: .78em; direction: ltr; display:
 .studio__side { position: sticky; top: 88px; padding: 15px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
 .side-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .side-head h2 { font-size: .9rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-.badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: rgba(255, 212, 59, .14); color: var(--accent); font-family: var(--font-mono); font-size: .62rem; }
+.badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: rgba(214, 179, 106, .14); color: var(--accent); font-family: var(--font-mono); font-size: .62rem; }
 .plist { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; max-height: 52vh; overflow-y: auto; padding-inline-end: 2px; }
 .plist__btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; text-align: start; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 10px; transition: background .2s, border-color .2s; }
 .plist__btn:hover { background: rgba(255, 255, 255, .045); }
-.plist__btn.is-active { border-color: rgba(255, 212, 59, .55); background: rgba(255, 212, 59, .06); }
+.plist__btn.is-active { border-color: rgba(214, 179, 106, .55); background: rgba(214, 179, 106, .06); }
 .plist__thumb { width: 48px; height: 38px; flex: none; border-radius: 7px; overflow: hidden; border: 1px solid var(--line-soft); background: #191a1f; display: grid; place-items: center; color: var(--dim); font-family: var(--font-mono); font-size: .58rem; }
 .plist__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .plist__text { min-width: 0; display: flex; flex-direction: column; line-height: 1.45; }
