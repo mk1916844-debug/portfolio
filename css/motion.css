@@ -5,6 +5,43 @@
    ring, floating to-top button, hover choreography and more.
 ================================================================== */
 
+/* ---------- CINEMATIC INTRO: animated preloader curtain ---------- */
+html.motion-on .preloader__center { position: relative; }
+html.motion-on .preloader__center::before {
+  content: ""; position: absolute; z-index: 0; width: min(72vw, 700px); aspect-ratio: 1;
+  border-radius: 50%; border: 1px solid rgba(214, 179, 106, .2);
+  box-shadow: inset 0 0 90px rgba(214, 179, 106, .08), 0 0 90px rgba(214, 179, 106, .05);
+  animation: introRing 1.8s var(--ease-out) both;
+}
+html.motion-on .preloader__center::after {
+  content: ""; position: absolute; z-index: 0; left: 50%; top: 50%;
+  width: min(64vw, 580px); height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(214, 179, 106, .75), transparent);
+  animation: introSweep 1.5s var(--ease-out) .15s both;
+}
+html.motion-on .preloader__count {
+  position: relative; z-index: 1; text-shadow: 0 0 90px rgba(214, 179, 106, .24);
+  animation: introCount 1.05s var(--ease-out) both;
+}
+html.motion-on .preloader__top { animation: introDrop .9s var(--ease-out) .05s both; }
+html.motion-on .preloader__bottom { animation: introRise .9s var(--ease-out) .1s both; }
+html.motion-on .preloader__bar span { background: linear-gradient(90deg, rgba(214, 179, 106, .4), var(--accent)); box-shadow: 0 0 20px rgba(214, 179, 106, .55); }
+@keyframes introRing {
+  0% { opacity: 0; transform: scale(.55) rotate(-24deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes introSweep {
+  0% { opacity: 0; transform: translate(-50%, -50%) scaleX(0); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scaleX(1); }
+}
+@keyframes introCount {
+  0% { opacity: 0; transform: translateY(46px) scale(.72); filter: blur(14px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes introDrop { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes introRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
 /* ---------- HERO: living background & shimmer ---------- */
 html.js .hero__greet { opacity: 0; }
 body.is-ready .hero__greet { animation: greetIn .95s var(--ease-out) .12s both; }
