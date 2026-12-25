@@ -64,17 +64,17 @@ body.is-ready .hero__photo img { animation: photoFloat 7.5s ease-in-out 1.2s inf
 
 .hero__stamp { animation: stampGlow 4.2s ease-in-out infinite; }
 @keyframes stampGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 212, 59, 0); }
-  50% { box-shadow: 0 0 0 7px rgba(255, 212, 59, .055); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214, 179, 106, 0); }
+  50% { box-shadow: 0 0 0 7px rgba(214, 179, 106, .055); }
 }
 
 .hero__sparks { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .hero__spark {
   position: absolute; display: block; border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 8px rgba(255, 212, 59, .85); opacity: 0;
+  box-shadow: 0 0 8px rgba(214, 179, 106, .85); opacity: 0;
   animation: sparkFloat var(--dur, 8s) linear var(--delay, 0s) infinite;
 }
-.hero__spark:nth-child(3n) { background: #fff3c4; box-shadow: 0 0 6px rgba(255, 243, 196, .7); }
+.hero__spark:nth-child(3n) { background: #f2e3bd; box-shadow: 0 0 6px rgba(242, 227, 189, .7); }
 @keyframes sparkFloat {
   0% { transform: translate3d(0, 28px, 0) scale(.55); opacity: 0; }
   14% { opacity: var(--o, .5); }
@@ -116,7 +116,7 @@ body.is-ready .hero__photo img { animation: photoFloat 7.5s ease-in-out 1.2s inf
 }
 html[dir="rtl"] .service::after { transform-origin: right center; }
 .service:hover::after { transform: scaleX(1); }
-.service:hover { background: linear-gradient(90deg, rgba(255, 212, 59, .06), transparent 72%); }
+.service:hover { background: linear-gradient(90deg, rgba(214, 179, 106, .06), transparent 72%); }
 .service:hover .service__title { color: var(--accent); }
 .service__title { transition: color .35s ease; }
 .service__num { display: inline-block; transition: transform .55s var(--ease-out), color .35s ease; }
@@ -140,7 +140,7 @@ html[dir="rtl"] .service::after { transform-origin: right center; }
 /* ---------- ABOUT: portrait play + count-up ---------- */
 .about__portrait-frame { transition: transform .9s var(--ease-out), box-shadow .7s ease; }
 .about__portrait-frame img { transform: translateX(-50%) translateY(var(--apy, 0px)); transition: transform .25s linear; will-change: transform; }
-.about__portrait:hover .about__portrait-frame { transform: rotate(-1.1deg) scale(1.012); box-shadow: 0 30px 80px -30px rgba(154, 67, 56, .65); }
+.about__portrait:hover .about__portrait-frame { transform: rotate(-1.1deg) scale(1.012); box-shadow: 0 30px 80px -30px rgba(206, 170, 104, .5); }
 .about__portrait-frame::after {
   content: ""; position: absolute; z-index: 3; inset: 0; pointer-events: none;
   background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, .2) 44%, transparent 60%);
@@ -258,12 +258,12 @@ html[dir="rtl"] .service::after { transform-origin: right center; }
 @media (hover: hover) and (pointer: fine) {
   .cursor-ring {
     display: block; position: fixed; top: 0; left: 0; z-index: 289; width: 34px; height: 34px;
-    border: 1px solid rgba(255, 212, 59, .55); border-radius: 50%; pointer-events: none;
+    border: 1px solid rgba(214, 179, 106, .55); border-radius: 50%; pointer-events: none;
     opacity: 0; transform: translate3d(-50%, -50%, 0); will-change: transform;
     transition: width .3s ease, height .3s ease, opacity .3s ease, border-color .3s ease, background .3s ease;
   }
   .cursor-ring.is-on { opacity: 1; }
-  .cursor-ring.is-hover { width: 52px; height: 52px; border-color: rgba(255, 212, 59, .9); background: rgba(255, 212, 59, .07); }
+  .cursor-ring.is-hover { width: 52px; height: 52px; border-color: rgba(214, 179, 106, .9); background: rgba(214, 179, 106, .07); }
 }
 
 /* ---------- Floating back-to-top with progress ring (JS-created) ---------- */
@@ -302,7 +302,7 @@ body.menu-open .to-top { opacity: 0 !important; pointer-events: none !important;
 .owner-chip {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   height: 42px; padding: 0 14px; border-radius: 999px; text-decoration: none; white-space: nowrap;
-  background: rgba(255, 212, 59, .13); border: 1px solid rgba(255, 212, 59, .45); color: var(--accent);
+  background: rgba(214, 179, 106, .13); border: 1px solid rgba(214, 179, 106, .45); color: var(--accent);
   font-family: var(--font-body); font-size: .74rem; font-weight: 600; line-height: 1;
   transition: background .3s ease, color .3s ease, border-color .3s ease, transform .35s var(--ease-out);
   animation: ownerIn .5s var(--ease-out) both;
@@ -316,7 +316,7 @@ body.menu-open .to-top { opacity: 0 !important; pointer-events: none !important;
   font-family: var(--font-body); font-size: 1.05rem; line-height: 1; cursor: pointer;
   transition: color .3s ease, border-color .3s ease, background .3s ease;
 }
-.owner-lock:hover { color: var(--accent); border-color: var(--accent); background: rgba(255, 212, 59, .08); }
+.owner-lock:hover { color: var(--accent); border-color: var(--accent); background: rgba(214, 179, 106, .08); }
 @keyframes ownerIn { from { opacity: 0; transform: translateY(-9px) scale(.86); } to { opacity: 1; transform: none; } }
 @media (max-width: 1180px) {
   .owner-chip { width: 42px; padding: 0; }
