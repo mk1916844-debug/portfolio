@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>محمد كريم — مطور ويب وأنظمة مبيعات</title>
+  <meta id="metaDesc" name="description" content="بورتفوليو محمد كريم: مطور ويب يبني أنظمة مبيعات وكاشير، تطبيقات ويندوز وPWA، ومتاجر إلكترونية. شوف المشاريع وتواصل معايا.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" id="ogTitle" content="محمد كريم — مطور ويب وأنظمة مبيعات">
+  <meta property="og:description" id="ogDesc" content="بورتفوليو محمد كريم: مطور ويب يبني أنظمة مبيعات وكاشير، تطبيقات ويندوز وPWA، ومتاجر إلكترونية.">
+  <meta property="og:image" content="https://mk1916844-debug.github.io/portfolio/assets/og.jpg">
+  <meta property="og:url" content="https://mk1916844-debug.github.io/portfolio/">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:title" content="محمد كريم — مطور ويب وأنظمة مبيعات">
+  <meta name="twitter:description" content="بورتفوليو محمد كريم: أنظمة مبيعات وكاشير، تطبيقات Windows وPWA، ومتاجر إلكترونية.">
+  <meta name="twitter:image" content="https://mk1916844-debug.github.io/portfolio/assets/og.jpg">
+  <link rel="canonical" href="https://mk1916844-debug.github.io/portfolio/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Anton-400-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Cairo-400-900-arabic.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/me-hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__top">
+      <span class="preloader__mark">MK<span>.</span></span>
+      <span class="preloader__note">PORTFOLIO — 2026</span>
+    </div>
+    <div class="preloader__center">
+      <span class="preloader__count" id="preloadNum">00</span>
+    </div>
+    <div class="preloader__bottom">
+      <span class="preloader__name">MOHAMED KARIM</span>
+      <span class="preloader__note">WEB DEVELOPER · EGYPT</span>
+    </div>
+    <div class="preloader__bar"><span id="preloadBar"></span></div>
+  </div>
+
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">تخطَّ إلى المحتوى</a>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- Fixed header -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#home" aria-label="محمد كريم — الرئيسية" data-i18n-aria="a11y.home">
+      <span class="brand__mark" aria-hidden="true">MK<span>.</span></span>
+      <span class="brand__text">
+        <span class="brand__name" data-i18n="brand.name">محمد كريم</span>
+        <span class="brand__role" data-i18n="brand.role">مطور ويب</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="التنقل الرئيسي" data-i18n-aria="a11y.mainNav">
+      <a class="nav__link" href="#work" data-i18n="nav.work">المشاريع</a>
+      <a class="nav__link" href="#services" data-i18n="nav.services">الخدمات</a>
+      <a class="nav__link" href="#about" data-i18n="nav.about">عني</a>
+      <a class="nav__link" href="#contact" data-i18n="nav.contact">تواصل</a>
+    </nav>
+
+    <div class="header__tools">
+      <button class="lang" id="langToggle" type="button" aria-label="تبديل اللغة إلى الإنجليزية" data-i18n-aria="a11y.langSwitch">
+        <span class="lang__opt" data-lang="ar" lang="ar">ع</span>
+        <span class="lang__opt" data-lang="en" lang="en">EN</span>
+      </button>
+      <a class="btn btn--accent btn--sm header__cta" href="#contact">
+        <span data-i18n="nav.talk">لنتحدث</span><span class="btn__arr" aria-hidden="true">↗</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="افتح القائمة" data-i18n-aria="a11y.openMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="menu" id="mobileMenu" inert>
+    <div class="menu__inner">
+      <p class="overline menu__label" data-i18n="a11y.menuNav">قائمة الجوال</p>
+      <nav class="menu__nav" aria-label="قائمة الجوال" data-i18n-aria="a11y.menuNav">
+        <a class="menu__link" href="#work"><span class="mono">01</span><span data-i18n="nav.work">المشاريع</span></a>
+        <a class="menu__link" href="#services"><span class="mono">02</span><span data-i18n="nav.services">الخدمات</span></a>
+        <a class="menu__link" href="#about"><span class="mono">03</span><span data-i18n="nav.about">عني</span></a>
+        <a class="menu__link" href="#contact"><span class="mono">04</span><span data-i18n="nav.contact">تواصل</span></a>
+      </nav>
+      <div class="menu__foot">
+        <a href="tel:+201141751758" dir="ltr">+20 114 175 1758</a>
+        <a href="https://github.com/mk1916844-debug" target="_blank" rel="noopener" dir="ltr">github.com/mk1916844-debug ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ============================================================
+         HERO
+    ============================================================ -->
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid"></div>
+        <div class="hero__glow"></div>
+      </div>
+
+      <div class="hero__stage">
+        <div class="hero__topline wrap">
+          <p class="hero__eyebrow">
+            <span class="dot dot--live" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">مطور ويب — مصر</span>
+          </p>
+          <p class="hero__avail mono">
+            <span data-i18n="hero.available">متاح لمشروع جديد</span>
+            <span class="hero__slash" aria-hidden="true">/</span>
+            <span data-i18n="hero.portfolio">بورتفوليو 2026</span>
+          </p>
+        </div>
+
+        <div class="hero__backpanel" aria-hidden="true">
+          <span class="hero__panel-index mono">01 / 03</span>
+          <span class="hero__panel-dot" aria-hidden="true"></span>
+        </div>
+
+        <div class="hero__greet" id="heroGreet">أهلاً، أنا</div>
+        <h1 class="hero__title" id="heroTitle" aria-label="محمد كريم"></h1>
+
+        <div class="hero__photo" id="heroPhotoWrap">
+          <img id="heroPhoto" src="assets/img/me-hero.webp" alt="محمد كريم — مطور ويب" width="860" height="1060" fetchpriority="high" decoding="async">
+        </div>
+
+        <div class="hero__caption">
+          <a class="hero__scroll" href="#work">
+            <span class="hero__scroll-line" aria-hidden="true"></span>
+            <span class="mono" data-i18n="hero.scroll">مرّر للأسفل</span>
+          </a>
+          <p class="hero__caption-text" id="heroCaption">مطور ويب شغوف بصناعة أنظمة
+سريعة وموثوقة للمبيعات والكاشير.</p>
+        </div>
+
+        <div class="hero__stamp" aria-hidden="true">
+          <svg class="hero__stamp-svg" viewBox="0 0 120 120">
+            <defs>
+              <path id="stampPath" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" fill="none"></path>
+            </defs>
+            <text class="hero__stamp-text">
+              <textPath href="#stampPath" startOffset="0" textLength="268" lengthAdjust="spacing">OPEN FOR PROJECTS · WEB DEVELOPER · 2026 · </textPath>
+            </text>
+          </svg>
+          <span class="hero__stamp-star" aria-hidden="true">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" id="tickerTrack"></div>
+    </div>
+
+    <!-- ============================================================
+         WORK — cinematic sticky showcase
+    ============================================================ -->
+    <section class="work" id="work" aria-labelledby="workTitle">
+      <header class="work__intro">
+        <div class="wrap">
+          <div class="work__top">
+            <p class="overline" data-i18n="work.eyebrow">01 — أعمال مختارة</p>
+            <p class="work__count mono" id="workCount">03 / 03</p>
+          </div>
+          <h2 class="work__title" id="workTitle" data-i18n-html="work.titleHtml">شغل <span class="txt-outline">بيتكلم</span> عن نفسه.</h2>
+          <div class="work__bottom">
+            <p class="work__lead" data-i18n="work.lead">٣ مشاريع حقيقية منشورة على GitHub — من كاشير الكافيهات، لتطبيق مبيعات ويندوز، لمتجر أحذية إلكتروني. كل واحد اتبنى من الفكرة للنشر.</p>
+            <p class="work__hint mono"><span data-i18n="work.hint">كمّل لتحت</span> <span class="work__hint-arrow" aria-hidden="true">↓</span></p>
+          </div>
+        </div>
+      </header>
+
+      <div class="showcase" id="showcase"></div>
+
+      <div class="work__outro wrap">
+        <a class="link-arrow" href="https://github.com/mk1916844-debug" target="_blank" rel="noopener">
+          <span data-i18n="work.more">شوف الكود على GitHub</span>
+          <span class="link-arrow__arr" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SERVICES & PRICING
+    ============================================================ -->
+    <section class="services" id="services" aria-labelledby="servicesTitle">
+      <div class="wrap">
+        <header class="section-head services__head">
+          <p class="overline" data-i18n="services.eyebrow">02 — الخدمات والأسعار</p>
+          <h2 class="section-title" id="servicesTitle" data-i18n-html="services.titleHtml">من الفكرة <span class="txt-outline">للنظام.</span></h2>
+          <p class="section-lead" data-i18n="services.lead">بتحوّل شغلك لنظام رقمي بسيط وسريع. دي الحاجات اللي أقدر أبنيها معاك:</p>
+        </header>
+
+        <div class="services__list" id="servicesList"></div>
+
+        <div class="services__foot">
+          <p class="services__note" data-i18n="services.note">التسعير حسب حجم المشروع ومتطلباته — ابعتلي تفاصيل فكرتك وخد عرض سعر واضح قبل ما نبدأ.</p>
+          <a class="btn btn--accent" href="#contact">
+            <span data-i18n="services.cta">اطلب عرض سعر</span>
+            <span class="btn__arr" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT
+    ============================================================ -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap about__grid">
+        <figure class="about__portrait" data-reveal>
+          <div class="about__portrait-frame">
+            <span class="about__portrait-glow" aria-hidden="true"></span>
+            <img src="assets/img/me-hero.webp" alt="محمد كريم — مطور ويب" data-i18n-alt="about.photoAlt" width="860" height="1060" loading="lazy" decoding="async">
+            <span class="about__portrait-tag mono">MK — 2026</span>
+          </div>
+          <figcaption class="about__portrait-cap mono">
+            <span>MOHAMED KARIM</span><span aria-hidden="true">✦</span><span>EGYPT</span>
+          </figcaption>
+        </figure>
+
+        <div class="about__body">
+          <p class="overline" data-i18n="about.eyebrow">03 — عني</p>
+          <h2 class="section-title about__title" id="aboutTitle" data-i18n-html="about.titleHtml">مبرمج <span class="txt-outline">بيحب</span> الحاجات اللي تشتغل.</h2>
+          <p class="about__p" data-i18n="about.p1">أنا محمد كريم، مطور ويب من مصر. أبني أنظمة مبيعات وكاشير، تطبيقات ويندوز، ومتاجر إلكترونية — من الواجهة للداتابيز للنشر.</p>
+          <p class="about__p about__p--muted" data-i18n="about.p2">بحب أحوّل المشاكل اليومية لأدوات بسيطة: واجهة سهلة، نظام موثوق، وصاحب الشغل يركّز في اللي يهم. أهم حاجة عندي إن النظام يشتغل من أول ضغطة لآخر تقفيل.</p>
+
+          <div class="about__stats" id="aboutStats"></div>
+
+          <p class="overline about__stack-label" data-i18n="about.stackLabel">أدواتي</p>
+          <ul class="about__stack" id="aboutStack"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT
+    ============================================================ -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="contact__inner wrap">
+        <p class="overline overline--dark" data-i18n="contact.eyebrow">04 — تواصل</p>
+        <h2 class="contact__title" id="contactTitle" data-i18n-html="contact.titleHtml">عندك فكرة؟ <span class="txt-outline">خلّينا نبنيه.</span></h2>
+        <p class="contact__lead" data-i18n="contact.lead">ابعتلي على واتساب أو اتصل — نتكلم عن مشروعك من غير أي التزام.</p>
+
+        <div class="contact__grid">
+          <div class="contact__block">
+            <p class="contact__label mono" data-i18n="contact.phoneLabel">اتصال / واتساب</p>
+            <a class="contact__phone" href="tel:+201141751758" id="contactPhone" dir="ltr">0114 175 1758</a>
+            <div class="contact__actions">
+              <a class="btn btn--ink" id="waLink" href="https://wa.me/201141751758" target="_blank" rel="noopener">
+                <span data-i18n="contact.whatsapp">راسلني على واتساب</span><span class="btn__arr" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn--ink-line" href="tel:+201141751758"><span data-i18n="contact.call">اتصل</span></a>
+              <button class="btn btn--ink-line" id="copyPhone" type="button"><span id="copyPhoneLabel" data-i18n="contact.copy">انسخ الرقم</span></button>
+            </div>
+          </div>
+
+          <div class="contact__block contact__block--end">
+            <p class="contact__label mono" data-i18n="contact.githubLabel">GitHub</p>
+            <a class="contact__github" href="https://github.com/mk1916844-debug" target="_blank" rel="noopener">
+              <span dir="ltr" data-i18n="contact.githubHandle">@mk1916844-debug</span>
+              <span class="btn__arr" aria-hidden="true">↗</span>
+            </a>
+            <p class="contact__status"><span class="dot dot--ink" aria-hidden="true"></span><span data-i18n="contact.available">متاح لمشاريع جديدة</span></p>
+          </div>
+        </div>
+      </div>
+      <span class="contact__glyph" aria-hidden="true">✦</span>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <span class="brand__mark" aria-hidden="true">MK<span>.</span></span>
+        <div>
+          <p class="footer__name" data-i18n="brand.name">محمد كريم</p>
+          <p class="footer__tagline" data-i18n="footer.tagline">مطور ويب من مصر — بيبني أنظمة مبيعات وكاشير ومتاجر إلكترونية.</p>
+        </div>
+      </div>
+      <div class="footer__meta">
+        <p data-i18n="footer.rights">© 2026 محمد كريم. كل الحقوق محفوظة.</p>
+        <p data-i18n="footer.made">صُنع بحب في مصر</p>
+      </div>
+      <a class="footer__top mono" href="#home"><span data-i18n="footer.top">للأعلى ↑</span></a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">
+      هذا الموقع يحتاج JavaScript لعرض المشاريع والتبديل بين اللغتين.<br>
+      This site needs JavaScript to display the projects and switch languages.
+    </div>
+  </noscript>
+
+  <script src="js/i18n.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

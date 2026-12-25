@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#09090a">
+  <title>لوحة إدارة المشاريع — محمد كريم</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <header class="admin-top">
+    <a class="admin-brand" href="index.html">
+      <span class="admin-brand__mark">MK<span>.</span></span>
+      <span class="admin-brand__text">
+        <strong>محمد كريم</strong>
+        <small>لوحة إدارة المشاريع</small>
+      </span>
+    </a>
+    <div class="admin-top__tools">
+      <span class="status-pill" id="modePill">مسودة محلية</span>
+      <a class="a-btn a-btn--ghost a-btn--sm" href="index.html" target="_blank" rel="noopener">فتح الموقع ↗</a>
+    </div>
+  </header>
+
+  <main class="admin-content">
+
+    <section class="admin-intro">
+      <p class="overline">PRIVATE STUDIO · غير مُدرجة في الموقع</p>
+      <h1>مشاريعك، تحت السيطرة.</h1>
+      <p>ضيف مشروع جديد أو عدّل اللي عندك، عاين النتيجة، وبعدها انشرها على GitHub بضغطة واحدة. الصفحة دي مش متوصّلة من الموقع ومش هتظهر لأي زائر.</p>
+    </section>
+
+    <!-- GitHub connection -->
+    <details class="connect" id="connectPanel" open>
+      <summary>
+        <span class="connect__head">
+          <span class="connect__title">النشر على GitHub</span>
+          <span class="connect__hint" id="connectSummary">غير متصل — التعديلات محلية فقط</span>
+        </span>
+        <span class="connect__chev" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="connect__body">
+        <div class="connect__grid">
+          <div class="connect__guide">
+            <h3>إزاي تجيب الرمز (مرة واحدة بس)</h3>
+            <ol>
+              <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained personal access token</a>.</li>
+              <li>اختر المستودع اللي عليه الموقع بس (مثلاً <code>portfolio</code>).</li>
+              <li>من صلاحيات المستودع فعّل <code>Contents: Read and write</code>.</li>
+              <li>اعمل الرمز وانسخه، وحطه هنا. الرمز مش هيتكتب في الكود — هيتحفظ في المتصفح بتاعك بس.</li>
+            </ol>
+            <p class="fineprint">الملفات المطلوبة في المستودع: <code>data/projects.js</code> و <code>assets/projects/</code> (موجودين مع ملفات الموقع). الفرع الافتراضي <code>main</code>.</p>
+          </div>
+
+          <form id="connectForm" class="connect__form">
+            <div class="agrid agrid--2">
+              <label class="afield"><span>المستخدم / المالك</span><input id="ghOwner" value="mk1916844-debug" autocomplete="off" spellcheck="false" dir="ltr"></label>
+              <label class="afield"><span>اسم المستودع</span><input id="ghRepo" value="portfolio" autocomplete="off" spellcheck="false" dir="ltr"></label>
+              <label class="afield"><span>الفرع</span><input id="ghBranch" value="main" autocomplete="off" spellcheck="false" dir="ltr"></label>
+              <label class="afield"><span>مسار ملف البيانات</span><input id="ghPath" value="data/projects.js" autocomplete="off" spellcheck="false" dir="ltr"></label>
+            </div>
+            <label class="afield"><span>GitHub Token</span><input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." dir="ltr"></label>
+            <div class="connect__actions">
+              <button type="submit" class="a-btn a-btn--primary" id="connectBtn">اتصال وجلب أحدث نسخة</button>
+              <button type="button" class="a-btn" id="disconnectBtn" hidden>قطع الاتصال ونسيان الرمز</button>
+              <label class="check"><input type="checkbox" id="rememberToken" checked> <span>احفظ الرمز على الجهاز ده</span></label>
+            </div>
+            <p class="form-error" id="connectError" role="alert" hidden></p>
+          </form>
+        </div>
+      </div>
+    </details>
+
+    <!-- Studio -->
+    <section class="studio">
+      <aside class="studio__side">
+        <div class="side-head">
+          <h2>المشاريع <span class="badge" id="countBadge">0</span></h2>
+          <button type="button" class="a-btn a-btn--primary a-btn--sm" id="addProjectBtn">+ مشروع جديد</button>
+        </div>
+
+        <ol class="plist" id="projectList"></ol>
+
+        <div class="side-tools">
+          <button type="button" class="a-btn a-btn--wide" id="previewDraftBtn">معاينة المسودة في الموقع ↗</button>
+          <button type="button" class="a-btn a-btn--wide" id="exportBtn">تنزيل ملف projects.js</button>
+        </div>
+        <p class="side-status" id="connectionInfo">وضع محلي — اربط GitHub علشان تنشر.</p>
+      </aside>
+
+      <div class="studio__main">
+
+        <div class="empty-state" id="editorEmpty" hidden>
+          <p class="overline">لا يوجد مشروع محدد</p>
+          <h2>ابدأ بمشروع جديد.</h2>
+          <p>اضغط «+ مشروع جديد» من القائمة، أو اختر مشروع موجود.</p>
+          <button type="button" class="a-btn a-btn--primary" id="emptyAddBtn">+ إضافة مشروع</button>
+        </div>
+
+        <form id="projectForm" novalidate>
+          <input type="hidden" id="editIndex">
+
+          <div class="editor-head">
+            <div>
+              <p class="overline" id="editorKicker">مشروع 01</p>
+              <h2 id="editorHeading">مسمى المشروع</h2>
+            </div>
+            <div class="editor-head__actions">
+              <button type="button" class="a-btn a-btn--ghost a-btn--sm" id="moveUpBtn" title="تحريك لأعلى" aria-label="تحريك المشروع لأعلى">↑</button>
+              <button type="button" class="a-btn a-btn--ghost a-btn--sm" id="moveDownBtn" title="تحريك لأسفل" aria-label="تحريك المشروع لأسفل">↓</button>
+              <button type="button" class="a-btn a-btn--danger a-btn--sm" id="deleteProjectBtn">حذف المشروع</button>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>الاسم والتصنيف</legend>
+            <div class="agrid agrid--2">
+              <label class="afield"><span>العنوان — عربي <em dir="ltr">AR</em></span><input id="fTitleAr" placeholder="نظام مبيعات ويندوز"></label>
+              <label class="afield"><span>Title — English <em dir="ltr">EN</em></span><input id="fTitleEn" placeholder="Windows Sales System" dir="ltr"></label>
+              <label class="afield"><span>التصنيف — عربي</span><input id="fKickerAr" placeholder="نظام نقطة بيع · تطبيق ويندوز"></label>
+              <label class="afield"><span>Kicker — English</span><input id="fKickerEn" placeholder="POS SYSTEM · WINDOWS APP" dir="ltr"></label>
+              <label class="afield"><span>السنة</span><input id="fYear" inputmode="numeric" placeholder="2026"></label>
+              <label class="afield"><span>اللون المميز</span>
+                <span class="color-field">
+                  <input type="color" id="fAccentPicker" value="#ffd43b" aria-label="اختيار اللون">
+                  <input id="fAccent" value="#ffd43b" dir="ltr" spellcheck="false" maxlength="7">
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>النصوص التعريفية</legend>
+            <div class="agrid agrid--2">
+              <label class="afield"><span>الجملة الجذابة — عربي</span><input id="fTaglineAr" placeholder="كاشير كامل، من غير إنترنت."></label>
+              <label class="afield"><span>Tagline — English</span><input id="fTaglineEn" placeholder="A full cashier. No internet needed." dir="ltr"></label>
+            </div>
+            <div class="agrid agrid--2">
+              <label class="afield"><span>الوصف — عربي</span><textarea id="fBodyAr" rows="4"></textarea></label>
+              <label class="afield"><span>Description — English</span><textarea id="fBodyEn" rows="4" dir="ltr"></textarea></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>المميزات والتقنيات</legend>
+            <div class="agrid agrid--2">
+              <label class="afield"><span>المميزات — عربي <small>كل ميزة في سطر</small></span><textarea id="fFeaturesAr" rows="5"></textarea></label>
+              <label class="afield"><span>Features — English <small>one per line</small></span><textarea id="fFeaturesEn" rows="5" dir="ltr"></textarea></label>
+            </div>
+            <label class="afield"><span>التقنيات <small>افصل بينها بفاصلة</small></span><input id="fStack" placeholder="React 19, TypeScript, Vite" dir="ltr"></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>الروابط</legend>
+            <div class="agrid agrid--2">
+              <label class="afield"><span>رابط GitHub</span><input id="fGithub" type="url" placeholder="https://github.com/..." dir="ltr"></label>
+              <label class="afield"><span>رابط تجربة مباشرة <small>اختياري</small></span><input id="fLive" type="url" placeholder="https://..." dir="ltr"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>صور المشروع</legend>
+            <div class="img-grid">
+              <div class="img-field">
+                <p class="img-label">الصورة الرئيسية <small>تظهر كبيرة في الشريحة</small></p>
+                <div class="img-preview img-preview--main" id="coverPreview"><span>لا توجد صورة</span></div>
+                <div class="img-controls">
+                  <label class="a-btn a-btn--sm img-upload">ارفع صورة<input type="file" id="coverFile" accept="image/*" hidden></label>
+                  <button type="button" class="a-btn a-btn--sm" id="clearCover">مسح</button>
+                </div>
+                <p class="img-path" id="coverPath" dir="ltr"></p>
+              </div>
+              <div class="img-field">
+                <p class="img-label">الصورة الثانوية <small>اختياري — تظهر خلف الرئيسية</small></p>
+                <div class="img-preview" id="secondPreview"><span>لا توجد صورة</span></div>
+                <div class="img-controls">
+                  <label class="a-btn a-btn--sm img-upload">ارفع صورة<input type="file" id="secondFile" accept="image/*" hidden></label>
+                  <button type="button" class="a-btn a-btn--sm" id="clearSecond">مسح</button>
+                </div>
+                <p class="img-path" id="secondPath" dir="ltr"></p>
+              </div>
+            </div>
+            <p class="fineprint">الصور بتتصغّر تلقائيًا وتتحول لـ WebP قبل النشر. أول مرة قبل التعديل، لازم الصورة تكون داخل الريپو أو بترفعها من هنا.</p>
+          </fieldset>
+
+          <div class="editor-actions">
+            <button type="button" class="a-btn" id="saveDraftBtn">حفظ كمسودة محلية</button>
+            <button type="button" class="a-btn a-btn--primary" id="publishBtn">نشر على GitHub ↗</button>
+            <span class="dirty-pill" id="dirtyPill">محفوظ</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Help -->
+    <details class="guide">
+      <summary>إزاي تنشر الموقع على GitHub Pages؟ (خطوة بخطوة)</summary>
+      <ol>
+        <li>من GitHub اعمل مستودع جديد <strong>Public</strong> اسمه <code>portfolio</code>.</li>
+        <li>ارفع كل ملفات الموقع (index.html, admin.html, css, js, data, assets, fonts, favicon.svg, robots.txt) في الجذر الرئيسي للمستودع.</li>
+        <li>من <code>Settings → Pages</code>: اختار <code>Deploy from a branch</code> ← <code>main</code> ← <code>/ (root)</code> ← Save.</li>
+        <li>بعد دقيقة، الموقع هيكون على: <code>https://mk1916844-debug.github.io/portfolio/</code></li>
+        <li>في «النشر على GitHub» فوق: المستودع <code>portfolio</code>، الفرع <code>main</code>، مسار الملف <code>data/projects.js</code>، والرمز.</li>
+        <li>أي تعديل تعمله هنا وتحفظه «نشر على GitHub» هيظهر تلقائيًا في الموقع بعد لحظات.</li>
+      </ol>
+      <p class="fineprint">لو الصفحة اللي معاك على Netlify أو Vercel، الاتصال بجيت هاب هينشر نسخة الريبو (GitHub Pages)، مش رابط الاستضافة التانية — استخدم «تنزيل ملف projects.js» وارفعه يدويًا في الحالة دي.</p>
+    </details>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/projects.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
