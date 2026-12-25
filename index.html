@@ -30,21 +30,22 @@
     document.documentElement.classList.add('js');
   </script>
   <script>
-    /* Motion override. Windows "Animation effects" (prefers-reduced-motion)
-       can hide the whole cinematic layer. ?motion=1 (or the "Enable
-       animations" button) sets a per-browser override in localStorage. */
+    /* Motion is ON by default — even when Windows "Animation effects" is off,
+       because this is a motion-first showcase. ?motion=0 stores an opt-out
+       for this browser (mk-motion-pref=off); ?motion=1 turns it back on. */
     (function () {
       var root = document.documentElement;
       try {
         var url = new URL(window.location.href);
         var query = url.searchParams.get('motion');
-        var forced = false;
-        if (query === '1') { try { window.localStorage.setItem('mk-force-motion', '1'); } catch (e) {} forced = true; }
-        if (query === '0') { try { window.localStorage.removeItem('mk-force-motion'); } catch (e) {} }
-        if (!forced) { try { forced = window.localStorage.getItem('mk-force-motion') === '1'; } catch (e) {} }
-        var systemReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-        root.classList.toggle('motion-on', !systemReduce || forced);
-        root.classList.toggle('reduce-motion', systemReduce && !forced);
+        var pref = null;
+        try { pref = window.localStorage.getItem('mk-motion-pref'); } catch (e) {}
+        if (query === '0') pref = 'off';
+        if (query === '1') pref = 'on';
+        if (query !== null) { try { window.localStorage.setItem('mk-motion-pref', pref); } catch (e) {} }
+        var reduced = pref === 'off';
+        root.classList.toggle('motion-on', !reduced);
+        root.classList.toggle('reduce-motion', reduced);
         if (query !== null) {
           url.searchParams.delete('motion');
           window.history.replaceState(null, '', url.pathname + (url.search || '') + url.hash);
