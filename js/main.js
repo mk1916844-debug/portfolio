@@ -48,11 +48,11 @@
   }
   function hexToRgb(hex) {
     var match = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex || ''));
-    if (!match) return '255, 212, 59';
+    if (!match) return '214, 179, 106';
     return parseInt(match[1], 16) + ', ' + parseInt(match[2], 16) + ', ' + parseInt(match[3], 16);
   }
   function safeAccent(value) {
-    return (/^#[0-9a-f]{6}$/i.test(String(value || ''))) ? value : '#ffd43b';
+    return (/^#[0-9a-f]{6}$/i.test(String(value || ''))) ? value : '#d6b36a';
   }
   function safeHost(url) {
     try { return new URL(url).host.replace(/^www\./, ''); } catch (e) { return ''; }
