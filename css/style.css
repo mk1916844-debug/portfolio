@@ -628,13 +628,13 @@ html[lang="ar"] .footer__top { font-family: var(--font-body); letter-spacing: 0;
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .js [data-reveal], .js .slide__copy > *, .js .slide .shot--main, .js .slide .shot--back { opacity: 1 !important; transform: none !important; }
-  .hero__photo { opacity: 1; clip-path: none; }
-  .hero__word > span { transform: none; }
-  .slide__inner { transform: none !important; opacity: 1 !important; }
-  .ticker__track { animation: none; }
-  .hero__stamp-svg { animation: none; }
-  .cursor { display: none !important; }
+  html:not(.motion-on) { scroll-behavior: auto; }
+  html:not(.motion-on) *, html:not(.motion-on) *::before, html:not(.motion-on) *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  html:not(.motion-on) .js [data-reveal], html:not(.motion-on) .js .slide__copy > *, html:not(.motion-on) .js .slide .shot--main, html:not(.motion-on) .js .slide .shot--back { opacity: 1 !important; transform: none !important; }
+  html:not(.motion-on) .hero__photo { opacity: 1; clip-path: none; }
+  html:not(.motion-on) .hero__word > span { transform: none; }
+  html:not(.motion-on) .slide__inner { transform: none !important; opacity: 1 !important; }
+  html:not(.motion-on) .ticker__track { animation: none; }
+  html:not(.motion-on) .hero__stamp-svg { animation: none; }
+  html:not(.motion-on) .cursor { display: none !important; }
 }
