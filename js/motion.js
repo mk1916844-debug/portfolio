@@ -9,8 +9,8 @@
   'use strict';
 
   var root = document.documentElement;
-  /* .motion-on is set by the inline head script when the motion override
-     is active (localStorage mk-force-motion / ?motion=1). */
+  /* .motion-on is set by the inline head script: motion is the default,
+     ?motion=0 opts out for this browser. */
   var reduce = root.classList.contains('reduce-motion') ||
     (!root.classList.contains('motion-on') && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -33,8 +33,8 @@
     function label() {
       var text = root.lang === 'ar' ? 'تشغيل الحركات' : 'Enable animations';
       var note = root.lang === 'ar'
-        ? 'حركات الموقع متوقفة لأن «مؤثرات الحركة» مقفولة في إعدادات الجهاز — اضغط لتشغيلها'
-        : 'Animations are off because reduced motion is enabled on this device — click to enable them';
+        ? 'الحركات متوقفة — اضغط لتشغيل تجربة الحركة الكاملة'
+        : 'Animations are off — click to enable the full motion experience';
       var span = btn.querySelector('.motion-enable__label');
       if (span) span.textContent = text;
       btn.setAttribute('title', note);
@@ -42,7 +42,10 @@
     }
     label();
     btn.addEventListener('click', function () {
-      try { window.localStorage.setItem('mk-force-motion', '1'); } catch (e) { /* ignore */ }
+      try {
+        window.localStorage.setItem('mk-motion-pref', 'on');
+        window.localStorage.removeItem('mk-force-motion');
+      } catch (e) { /* ignore */ }
       window.location.reload();
     });
     document.body.appendChild(btn);
