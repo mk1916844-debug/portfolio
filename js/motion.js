@@ -9,7 +9,10 @@
   'use strict';
 
   var root = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* .motion-on is set by the inline head script when the motion override
+     is active (localStorage mk-force-motion / ?motion=1). */
+  var reduce = root.classList.contains('reduce-motion') ||
+    (!root.classList.contains('motion-on') && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var counterObserver = null;
   var toTop = null;
@@ -18,6 +21,33 @@
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
   function rnd(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
+
+  /* ---------------- 0. Enable-animations switch (only for reduced-motion OS) ---------------- */
+  function initMotionSwitch() {
+    if (!reduce || $('.motion-enable')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'motion-enable';
+    btn.id = 'mkMotionEnable';
+    btn.innerHTML = '<span aria-hidden="true">✦</span><span class="motion-enable__label"></span>';
+    function label() {
+      var text = root.lang === 'ar' ? 'تشغيل الحركات' : 'Enable animations';
+      var note = root.lang === 'ar'
+        ? 'حركات الموقع متوقفة لأن «مؤثرات الحركة» مقفولة في إعدادات الجهاز — اضغط لتشغيلها'
+        : 'Animations are off because reduced motion is enabled on this device — click to enable them';
+      var span = btn.querySelector('.motion-enable__label');
+      if (span) span.textContent = text;
+      btn.setAttribute('title', note);
+      btn.setAttribute('aria-label', text + ' — ' + note);
+    }
+    label();
+    btn.addEventListener('click', function () {
+      try { window.localStorage.setItem('mk-force-motion', '1'); } catch (e) { /* ignore */ }
+      window.location.reload();
+    });
+    document.body.appendChild(btn);
+    if ('MutationObserver' in window) new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  }
 
   /* ---------------- 1. Hero sparkles ---------------- */
   function initSparks() {
@@ -392,6 +422,7 @@
   }
 
   function boot() {
+    initMotionSwitch();
     initSparks();
     refreshMotion();
     initToTop();
