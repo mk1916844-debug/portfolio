@@ -29,6 +29,31 @@
     document.documentElement.classList.remove('no-js');
     document.documentElement.classList.add('js');
   </script>
+  <script>
+    /* Motion override. Windows "Animation effects" (prefers-reduced-motion)
+       can hide the whole cinematic layer. ?motion=1 (or the "Enable
+       animations" button) sets a per-browser override in localStorage. */
+    (function () {
+      var root = document.documentElement;
+      try {
+        var url = new URL(window.location.href);
+        var query = url.searchParams.get('motion');
+        var forced = false;
+        if (query === '1') { try { window.localStorage.setItem('mk-force-motion', '1'); } catch (e) {} forced = true; }
+        if (query === '0') { try { window.localStorage.removeItem('mk-force-motion'); } catch (e) {} }
+        if (!forced) { try { forced = window.localStorage.getItem('mk-force-motion') === '1'; } catch (e) {} }
+        var systemReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        root.classList.toggle('motion-on', !systemReduce || forced);
+        root.classList.toggle('reduce-motion', systemReduce && !forced);
+        if (query !== null) {
+          url.searchParams.delete('motion');
+          window.history.replaceState(null, '', url.pathname + (url.search || '') + url.hash);
+        }
+      } catch (e) {
+        root.classList.add('motion-on');
+      }
+    })();
+  </script>
 </head>
 <body class="is-loading">
 
