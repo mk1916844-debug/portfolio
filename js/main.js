@@ -135,6 +135,9 @@
        before the webfont is guaranteed to be ready — the JS fit would measure
        a fallback font. Let the CSS clamp sizes handle that mode instead. */
     if (reduceMotion) { title.style.fontSize = ''; return; }
+    /* On phones the stacked hero uses its own CSS clamp sizes (see the
+       mobile hero block in style.css), so clear any desktop measurement. */
+    if (window.matchMedia('(max-width: 760px)').matches) { title.style.fontSize = ''; return; }
 
     var previous = title.style.fontSize;
     title.style.fontSize = '100px';
